@@ -8,6 +8,22 @@
 
 / {
     behaviors {
+        scroll_up: scroll_up {
+            compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <80>;
+            bindings = <&macro_press &msc SCRL_UP>, <&macro_pause_for_release>, <&macro_release &msc SCRL_UP>;
+        };
+        scroll_left: scroll_left {
+            compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <80>;
+            bindings = <&macro_press &msc SCRL_LEFT>, <&macro_pause_for_release>, <&macro_release &msc SCRL_LEFT>;
+        };
+        scroll_down: scroll_down {
+            compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <80>;
+            bindings = <&macro_press &msc SCRL_DOWN>, <&macro_pause_for_release>, <&macro_release &msc SCRL_DOWN>;
+        };
+        scroll_right: scroll_right {
+            compatible = "zmk,behavior-macro"; #binding-cells = <0>; wait-ms = <80>;
+            bindings = <&macro_press &msc SCRL_RIGHT>, <&macro_pause_for_release>, <&macro_release &msc SCRL_RIGHT>;
+        };
         delayed_mod: delayed_mod {
             compatible = "corne,behavior-delayed-modifier";
             #binding-cells = <1>;
@@ -37,32 +53,32 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
+            quick-tap-ms = <220>;
             flavor = "tap-preferred";
             bindings = <&mo>, <&kp>;
         };
         move_td: plan_move_tap_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <220>;
             bindings = <&none>, <&mo 3>;
         };
         scroll_up_td: plan_scroll_up {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_LEFT>;
+            tapping-term-ms = <220>;
+            bindings = <&scroll_up>, <&scroll_left>;
         };
         scroll_down_td: plan_scroll_down {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&msc SCRL_DOWN>, <&msc SCRL_RIGHT>;
+            tapping-term-ms = <220>;
+            bindings = <&scroll_down>, <&scroll_right>;
         };
         mouse_nav_td: plan_mouse_nav {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <220>;
             bindings = <&mkp MB4>, <&mkp MB5>;
         };
     };
