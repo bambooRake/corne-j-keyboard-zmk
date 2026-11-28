@@ -1,5 +1,5 @@
-﻿/* Delayed modifier releases, kept independent of the global macro queue. */
-#define DT_DRV_COMPAT corne_behavior_delayed_modifier
+/* Delayed modifier releases, kept independent of the global macro queue. */
+#define DT_DRV_COMPAT zmk_behavior_corne_delayed_modifier
 
 #include <errno.h>
 #include <zephyr/device.h>

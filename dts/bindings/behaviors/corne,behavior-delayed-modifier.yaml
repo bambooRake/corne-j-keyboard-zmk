@@ -1,3 +1,0 @@
-﻿description: Modifier whose release is delayed after the physical key is released
-compatible: "corne,behavior-delayed-modifier"
-include: one_param.yaml

@@ -1,0 +1,3 @@
+description: Modifier whose release is delayed after the physical key is released
+compatible: "zmk,behavior-corne-delayed-modifier"
+include: one_param.yaml

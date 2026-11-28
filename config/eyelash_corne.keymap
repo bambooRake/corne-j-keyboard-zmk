@@ -25,7 +25,7 @@
             bindings = <&macro_press &msc SCRL_RIGHT>, <&macro_pause_for_release>, <&macro_release &msc SCRL_RIGHT>;
         };
         delayed_mod: delayed_mod {
-            compatible = "corne,behavior-delayed-modifier";
+            compatible = "zmk,behavior-corne-delayed-modifier";
             #binding-cells = <1>;
         };
         htmod: plan_modifier_hold_tap {
