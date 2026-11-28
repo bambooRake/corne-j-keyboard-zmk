@@ -1,115 +1,104 @@
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // 600
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
-
-#include <input/processors.dtsi>
-#include <zephyr/dt-bindings/input/input-event-codes.h>
+﻿#define ZMK_POINTING_DEFAULT_SCRL_VAL 25
 #include <behaviors.dtsi>
+#include <input/processors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
-#include <dt-bindings/zmk/rgb.h>
 
-&mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
-
-&msc_input_listener { input-processors = <&zip_scroll_scaler 2 1>; };
-
-&msc {
-    acceleration-exponent = <1>;      // 0
-    time-to-max-speed-ms = <100>;       // 300
-    delay-ms = <0>;                   // 0
+&joystick_listener {
+    scroll_mode {
+        layers = <2>;
+        input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_scaler 1 8>;
+    };
 };
-
-&mmv {
-    time-to-max-speed-ms = <500>;
-    acceleration-exponent = <1>;
-    trigger-period-ms = <16>;
-};
-
-&soft_off { hold-time-ms = <2000>; };
 
 / {
     behaviors {
-        td0: td0 {
+        ht: plan_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+        caps_ht: plan_caps_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <500>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+        layer_ht: plan_layer_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            flavor = "tap-preferred";
+            bindings = <&mo>, <&kp>;
+        };
+        move_td: plan_move_tap_dance {
             compatible = "zmk,behavior-tap-dance";
-            display-name = "Shift/Caps Lock Tap Dance";
             #binding-cells = <0>;
-            bindings = <&kp LEFT_SHIFT>, <&kp CAPS>;
+            tapping-term-ms = <200>;
+            bindings = <&none>, <&mo 3>;
+        };
+        scroll_up_td: plan_scroll_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_LEFT>;
+        };
+        scroll_down_td: plan_scroll_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&msc SCRL_DOWN>, <&msc SCRL_RIGHT>;
+        };
+        mouse_nav_td: plan_mouse_nav {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&mkp MB4>, <&mkp MB5>;
         };
     };
-
-    rgb_encoder: rgb_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
-    };
-
-    scroll_encoder: scroll_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
-
-        tap-ms = <100>;
-    };
-
-    combos {
-        compatible = "zmk,combos";
-
-        softoff {
-            bindings = <&soft_off>;
-            key-positions = <1 15 29>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
-
-        default_layer {
-            display-name = "QWERTY";
+        base {
+            display-name = "BASE";
             bindings = <
-&kp TAB    &kp Q  &kp W  &kp E     &kp R  &kp T       &kp Y        &kp U  &kp I      &kp O    &kp P     &kp BSPC
-&td0       &kp A  &kp S  &kp D     &kp F  &kp G       &kp H        &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LCTRL  &kp Z  &kp X  &kp C     &kp V  &kp B       &kp N        &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp ESC
-                         &kp LGUI  &mo 1  &lt 3 SPACE &lt 3 ENTER  &mo 2  &kp RALT
+&none    &ht ESC Q   &ht LGUI W  &kp E       &ht INT4 R   &kp T       &kp Y       &kp U      &kp I     &kp O     &kp P      &none
+&none    &ht LCTRL A &ht LALT S  &kp D       &ht INT5 F   &kp G       &kp H       &kp J      &kp K     &kp L     &kp SEMI   &none
+&move_td &ht LSHFT Z &kp X       &caps_ht CAPS C &kp V    &kp B       &kp N       &kp M      &kp COMMA &kp DOT   &kp FSLH   &move_td
+                                 &layer_ht 3 0 &layer_ht 2 LANG2 &layer_ht 1 SPACE &mkp LCLK &mkp RCLK &mkp MCLK
             >;
-
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
-
-        lower_layer {
-            display-name = "NUMBER";
+        num {
+            display-name = "NUM";
             bindings = <
-&trans  &kp N1           &kp N2          &kp N3        &kp N4        &kp N5           &kp N6           &kp N7           &kp N8           &kp N9           &kp N0    &kp BSPC
-&trans  &bt BT_CLR_ALL   &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3     &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp HOME  &kp PG_UP
-&trans  &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &trans        &trans        &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &rgb_ug RGB_SPI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp END   &kp PG_DN
-                                         &trans        &trans        &trans           &kp INS          &kp DEL          &trans
+&trans &kp FSLH &ht LGUI BSLH &kp MINUS &kp SQT &kp EQUAL &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &trans
+&trans &ht LCTRL N1 &ht LALT N2 &ht LBKT N3 &ht RBKT N4 &ht F5 N5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &trans
+&trans &ht LSHFT N6 &ht COMMA N7 &ht DOT N8 &ht SEMI N9 &ht BSLH N0 &kp F11 &kp F12 &kp LBKT &kp RBKT &kp BSLH &trans
+&trans &trans &trans &trans &trans &trans
             >;
-
-            sensor-bindings = <&scroll_encoder>;
         };
-
-        raise_layer {
-            display-name = "SYMBOL";
+        mouse {
+            display-name = "MOUSE";
             bindings = <
-&trans  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT  &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans  &bt BT_CLR    &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4   &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
-&trans  &out OUT_USB  &out OUT_BLE  &none      &none      &mkp MB5   &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
-                                    &trans     &trans     &kp SPACE  &kp RET    &trans     &trans
+&trans &ht PRINTSCREEN ESC &ht LGUI DOT &scroll_up_td &mouse_nav_td &kp TAB &ht END HOME &kp UP &kp TAB &kp RGUI &kp ESC &trans
+&trans &ht LCTRL MINUS &ht LALT ENTER &scroll_down_td &mkp LCLK &mkp MCLK &kp LEFT &kp DOWN &kp RIGHT &ht SPACE RALT &kp RCTRL &trans
+&trans &ht LSHFT INS &kp BSPC &mkp MCLK &mkp RCLK &kp DEL &trans &mkp LCLK &kp PG_DN &kp PG_UP &kp RSHFT &trans
+&trans &trans &trans &trans &trans &trans
             >;
-
-            sensor-bindings = <&scroll_encoder>;
         };
-
-        layer_3 {
-            display-name = "Fn";
+        move {
+            display-name = "MOVE";
             bindings = <
-&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4   &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans     &trans       &trans     &trans
+&bootloader &kp C_MUTE &ht C_BRI_DN C_BRI_UP &kp K_APP &kp UP &ht END HOME &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &studio_unlock &bootloader
+&sys_reset &ht LCTRL C_VOL_UP &ht LALT GRAVE &kp LEFT &kp DOWN &kp RIGHT &out OUT_USB &out OUT_BLE &trans &trans &trans &sys_reset
+&trans &ht LSHFT C_VOL_DN &kp BSPC &kp PG_UP &kp PG_DN &kp DEL &trans &trans &trans &bt BT_CLR &bt BT_CLR_ALL &trans
+&trans &trans &trans &trans &trans &trans
             >;
-
-            sensor-bindings = <&scroll_encoder>;
         };
     };
 };
