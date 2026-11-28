@@ -1,4 +1,4 @@
-﻿#define ZMK_POINTING_DEFAULT_SCRL_VAL 25
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 25
 #include <behaviors.dtsi>
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -8,6 +8,17 @@
 
 / {
     behaviors {
+        delayed_mod: delayed_mod {
+            compatible = "corne,behavior-delayed-modifier";
+            #binding-cells = <1>;
+        };
+        htmod: plan_modifier_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            bindings = <&delayed_mod>, <&kp>;
+        };
         ht: plan_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -60,27 +71,27 @@
         base {
             display-name = "BASE";
             bindings = <
-&none    &ht ESC Q   &ht LGUI W  &kp E       &ht INT4 R   &kp T       &kp Y       &kp U      &kp I     &kp O     &kp P      &none
-&none    &ht LCTRL A &ht LALT S  &kp D       &ht INT5 F   &kp G       &kp H       &kp J      &kp K     &kp L     &kp SEMI   &none
-&move_td &ht LSHFT Z &kp X       &caps_ht CAPS C &kp V    &kp B       &kp N       &kp M      &kp COMMA &kp DOT   &kp FSLH   &move_td
+&none    &ht ESC Q   &htmod LGUI W  &kp E       &ht INT4 R   &kp T       &kp Y       &kp U      &kp I     &kp O     &kp P      &none
+&none    &htmod LCTRL A &htmod LALT S  &kp D       &ht INT5 F   &kp G       &kp H       &kp J      &kp K     &kp L     &kp SEMI   &none
+&move_td &htmod LSHFT Z &kp X       &caps_ht CAPS C &kp V    &kp B       &kp N       &kp M      &kp COMMA &kp DOT   &kp FSLH   &move_td
                                  &layer_ht 3 0 &layer_ht 2 LANG2 &layer_ht 1 SPACE &mkp LCLK &mkp RCLK &mkp MCLK
             >;
         };
         num {
             display-name = "NUM";
             bindings = <
-&trans &kp FSLH &ht LGUI BSLH &kp MINUS &kp SQT &kp EQUAL &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &trans
-&trans &ht LCTRL N1 &ht LALT N2 &ht LBKT N3 &ht RBKT N4 &ht F5 N5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &trans
-&trans &ht LSHFT N6 &ht COMMA N7 &ht DOT N8 &ht SEMI N9 &ht BSLH N0 &kp F11 &kp F12 &kp LBKT &kp RBKT &kp BSLH &trans
+&trans &kp FSLH &htmod LGUI BSLH &kp MINUS &kp SQT &kp EQUAL &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &trans
+&trans &htmod LCTRL N1 &htmod LALT N2 &ht LBKT N3 &ht RBKT N4 &ht F5 N5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &trans
+&trans &htmod LSHFT N6 &ht COMMA N7 &ht DOT N8 &ht SEMI N9 &ht BSLH N0 &kp F11 &kp F12 &kp LBKT &kp RBKT &kp BSLH &trans
 &trans &trans &trans &trans &trans &trans
             >;
         };
         mouse {
             display-name = "MOUSE";
             bindings = <
-&trans &ht PRINTSCREEN ESC &ht LGUI DOT &scroll_up_td &mouse_nav_td &kp TAB &ht END HOME &kp UP &kp TAB &kp RGUI &kp ESC &trans
-&trans &ht LCTRL MINUS &ht LALT ENTER &scroll_down_td &mkp LCLK &mkp MCLK &kp LEFT &kp DOWN &kp RIGHT &ht SPACE RALT &kp RCTRL &trans
-&trans &ht LSHFT INS &kp BSPC &mo 4 &mkp RCLK &kp DEL &trans &mkp LCLK &kp PG_DN &kp PG_UP &kp RSHFT &trans
+&trans &ht PRINTSCREEN ESC &htmod LGUI DOT &scroll_up_td &mouse_nav_td &kp TAB &ht END HOME &kp UP &kp TAB &kp RGUI &kp ESC &trans
+&trans &htmod LCTRL MINUS &htmod LALT ENTER &scroll_down_td &mkp LCLK &mkp MCLK &kp LEFT &kp DOWN &kp RIGHT &ht SPACE RALT &kp RCTRL &trans
+&trans &htmod LSHFT INS &kp BSPC &mo 4 &mkp RCLK &kp DEL &trans &mkp LCLK &kp PG_DN &kp PG_UP &kp RSHFT &trans
 &trans &trans &trans &trans &trans &trans
             >;
         };
@@ -88,8 +99,8 @@
             display-name = "MOVE";
             bindings = <
 &bootloader &kp C_MUTE &ht C_BRI_DN C_BRI_UP &kp K_APP &kp UP &ht END HOME &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &studio_unlock &bootloader
-&sys_reset &ht LCTRL C_VOL_UP &ht LALT GRAVE &kp LEFT &kp DOWN &kp RIGHT &out OUT_USB &out OUT_BLE &trans &trans &trans &sys_reset
-&trans &ht LSHFT C_VOL_DN &kp BSPC &kp PG_UP &kp PG_DN &kp DEL &trans &trans &trans &bt BT_CLR &bt BT_CLR_ALL &trans
+&sys_reset &htmod LCTRL C_VOL_UP &htmod LALT GRAVE &kp LEFT &kp DOWN &kp RIGHT &out OUT_USB &out OUT_BLE &trans &trans &trans &sys_reset
+&trans &htmod LSHFT C_VOL_DN &kp BSPC &kp PG_UP &kp PG_DN &kp DEL &trans &trans &trans &bt BT_CLR &bt BT_CLR_ALL &trans
 &trans &trans &trans &trans &trans &trans
             >;
         };
