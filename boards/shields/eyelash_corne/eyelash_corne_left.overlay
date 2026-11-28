@@ -1,5 +1,6 @@
 #include "eyelash_corne.dtsi"
 #include <input/processors/runtime-input-processor.dtsi>
+#include <input/processors.dtsi>
 #include <behaviors/runtime_macro.dtsi>
 #include <behaviors/runtime_tapdance.dtsi>
 
@@ -20,5 +21,9 @@
         compatible = "zmk,input-listener";
         device = <&joystick_split>;
         input-processors = <&mouse_runtime_input_processor>;
+        scroll_mode {
+            layers = <2>;
+            input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_scaler 1 8>;
+        };
     };
 };
