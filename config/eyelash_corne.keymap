@@ -80,7 +80,7 @@
             bindings = <
 &trans &ht PRINTSCREEN ESC &ht LGUI DOT &scroll_up_td &mouse_nav_td &kp TAB &ht END HOME &kp UP &kp TAB &kp RGUI &kp ESC &trans
 &trans &ht LCTRL MINUS &ht LALT ENTER &scroll_down_td &mkp LCLK &mkp MCLK &kp LEFT &kp DOWN &kp RIGHT &ht SPACE RALT &kp RCTRL &trans
-&trans &ht LSHFT INS &kp BSPC &mkp MCLK &mkp RCLK &kp DEL &trans &mkp LCLK &kp PG_DN &kp PG_UP &kp RSHFT &trans
+&trans &ht LSHFT INS &kp BSPC &mo 4 &mkp RCLK &kp DEL &trans &mkp LCLK &kp PG_DN &kp PG_UP &kp RSHFT &trans
 &trans &trans &trans &trans &trans &trans
             >;
         };
@@ -90,6 +90,15 @@
 &bootloader &kp C_MUTE &ht C_BRI_DN C_BRI_UP &kp K_APP &kp UP &ht END HOME &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &studio_unlock &bootloader
 &sys_reset &ht LCTRL C_VOL_UP &ht LALT GRAVE &kp LEFT &kp DOWN &kp RIGHT &out OUT_USB &out OUT_BLE &trans &trans &trans &sys_reset
 &trans &ht LSHFT C_VOL_DN &kp BSPC &kp PG_UP &kp PG_DN &kp DEL &trans &trans &trans &bt BT_CLR &bt BT_CLR_ALL &trans
+&trans &trans &trans &trans &trans &trans
+            >;
+        };
+        scroll {
+            display-name = "SCROLL";
+            bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &trans &trans
             >;
         };
