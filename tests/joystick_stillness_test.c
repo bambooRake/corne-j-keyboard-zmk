@@ -25,16 +25,16 @@ int main(void) {
     }
     /* A new event following an idle gap is never immediately suppressed. */
     assert(corne_stillness_filter(&s, 0, 16, 5000) == 16);
-    /* Cursor thresholds: right 180mV, up 120mV, left/down 60mV,
+    /* Cursor thresholds: right 200mV, up/left/down 130mV,
      * including the right side's existing 10mV deadzone. */
-    assert(corne_cursor_deadzone(0, 17) == 0);
-    assert(corne_cursor_deadzone(0, 18) == 1);
-    assert(corne_cursor_deadzone(0, -5) == 0);
-    assert(corne_cursor_deadzone(0, -6) == -1);
-    assert(corne_cursor_deadzone(1, -11) == 0);
-    assert(corne_cursor_deadzone(1, -12) == -1);
-    assert(corne_cursor_deadzone(1, 5) == 0);
-    assert(corne_cursor_deadzone(1, 6) == 1);
+    assert(corne_cursor_deadzone(0, 19) == 0);
+    assert(corne_cursor_deadzone(0, 20) == 1);
+    assert(corne_cursor_deadzone(0, -12) == 0);
+    assert(corne_cursor_deadzone(0, -13) == -1);
+    assert(corne_cursor_deadzone(1, -12) == 0);
+    assert(corne_cursor_deadzone(1, -13) == -1);
+    assert(corne_cursor_deadzone(1, 12) == 0);
+    assert(corne_cursor_deadzone(1, 13) == 1);
     assert(corne_scroll_deadzone(0, 20) == 0);
     assert(corne_scroll_deadzone(0, 25) == 5);
     assert(corne_scroll_deadzone(0, -25) == -5);
