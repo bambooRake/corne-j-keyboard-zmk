@@ -44,9 +44,9 @@ static inline int32_t corne_stillness_filter(struct corne_joystick_stillness *st
 
 static inline int32_t corne_cursor_deadzone(unsigned int axis, int32_t value) {
     /* Input already excludes 10mV on the right. Each unit represents 10mV.
-     * X+: right 180mV, X-: left 50mV, Y-: up 120mV, Y+: down 50mV. */
-    const int32_t positive = axis == 0 ? 17 : 4;
-    const int32_t negative = axis == 0 ? 4 : 11;
+     * X+: right 180mV, X-: left 60mV, Y-: up 120mV, Y+: down 60mV. */
+    const int32_t positive = axis == 0 ? 17 : 5;
+    const int32_t negative = axis == 0 ? 5 : 11;
     if (value > positive) return value - positive;
     if (value < -negative) return value + negative;
     return 0;
