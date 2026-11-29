@@ -5,7 +5,7 @@
 /* Input units are 10 mV after the right side's fixed deadzone. */
 #define CORNE_STILLNESS_LIMIT 25
 #define CORNE_STILLNESS_TOLERANCE 3
-#define CORNE_STILLNESS_DELAY_MS 1000
+#define CORNE_STILLNESS_DELAY_MS 300
 #define CORNE_STILLNESS_SAMPLE_GAP_MS 250
 
 struct corne_joystick_axis {
