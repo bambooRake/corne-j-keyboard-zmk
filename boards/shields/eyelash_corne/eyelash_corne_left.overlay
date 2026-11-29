@@ -1,6 +1,7 @@
 #include "eyelash_corne.dtsi"
 #include <input/processors/runtime-input-processor.dtsi>
 #include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
 #include <behaviors/runtime_macro.dtsi>
 #include <behaviors/runtime_tapdance.dtsi>
 
@@ -13,6 +14,12 @@
 };
 
 / {
+    joystick_curve: joystick_curve {
+        compatible = "zmk,input-processor-corne-joystick-curve";
+        #input-processor-cells = <0>;
+        track-remainders;
+    };
+
     chosen {
         zephyr,display = &oled;
     };
@@ -20,10 +27,12 @@
     joystick_listener: joystick_listener {
         compatible = "zmk,input-listener";
         device = <&joystick_split>;
-        input-processors = <&mouse_runtime_input_processor>;
+        input-processors = <&joystick_curve>, <&mouse_runtime_input_processor>;
         scroll_mode {
             layers = <4>;
-            input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_scaler 1 8>;
+            input-processors = <&zip_xy_to_scroll_mapper>,
+                               <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
+                               <&zip_scroll_scaler 1 8>;
         };
     };
 };
