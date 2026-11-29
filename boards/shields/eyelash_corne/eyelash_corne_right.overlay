@@ -13,9 +13,9 @@
         /* List adc 0 (Y) before adc 5 (X) to match SAADC ascending channel scan order. */
         y-ch {
             io-channels = <&adc 0>; // P0.02 (AIN0)
-            mv-mid = <1640>;
+            mv-mid = <1707>;
             mv-min-max = <1600>;
-            mv-deadzone = <10>;
+            mv-deadzone = <60>;
             scale-multiplier = <1>;
             scale-divisor = <10>;
             evt-type = <INPUT_EV_REL>;
@@ -23,9 +23,9 @@
         };
         x-ch {
             io-channels = <&adc 5>; // P0.29 (AIN5)
-            mv-mid = <1720>;
+            mv-mid = <1683>;
             mv-min-max = <1600>;
-            mv-deadzone = <10>;
+            mv-deadzone = <60>;
             scale-multiplier = <1>;
             scale-divisor = <10>;
             evt-type = <INPUT_EV_REL>;
