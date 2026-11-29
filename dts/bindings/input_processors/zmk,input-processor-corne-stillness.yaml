@@ -1,0 +1,3 @@
+﻿description: Suppress stable small joystick inputs after a short delay
+compatible: "zmk,input-processor-corne-stillness"
+include: ip_zero_param.yaml

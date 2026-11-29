@@ -14,6 +14,16 @@
 };
 
 / {
+    joystick_stillness: joystick_stillness {
+        compatible = "zmk,input-processor-corne-stillness";
+        #input-processor-cells = <0>;
+    };
+
+    joystick_scroll_deadzone: joystick_scroll_deadzone {
+        compatible = "zmk,input-processor-corne-scroll-deadzone";
+        #input-processor-cells = <0>;
+    };
+
     chosen {
         zephyr,display = &oled;
     };
@@ -22,10 +32,12 @@
         compatible = "zmk,input-listener";
         device = <&joystick_split>;
         /* Restore the original overall scale after the right side's finer ADC quantization. */
-        input-processors = <&zip_xy_scaler 1 7>, <&mouse_runtime_input_processor>;
+        input-processors = <&joystick_stillness>, <&zip_xy_scaler 1 7>,
+                           <&mouse_runtime_input_processor>;
         scroll_mode {
             layers = <4>;
-            input-processors = <&zip_xy_scaler 1 7>, <&zip_xy_to_scroll_mapper>,
+            input-processors = <&joystick_scroll_deadzone>, <&zip_xy_scaler 1 7>,
+                               <&zip_xy_to_scroll_mapper>,
                                <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                                <&zip_scroll_scaler 1 8>;
         };
