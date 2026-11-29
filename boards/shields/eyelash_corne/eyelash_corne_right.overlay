@@ -15,7 +15,7 @@
             io-channels = <&adc 0>; // P0.02 (AIN0)
             mv-mid = <1640>;
             mv-min-max = <1600>;
-            mv-deadzone = <200>;
+            mv-deadzone = <10>;
             scale-multiplier = <1>;
             scale-divisor = <70>;
             evt-type = <INPUT_EV_REL>;
@@ -25,7 +25,7 @@
             io-channels = <&adc 5>; // P0.29 (AIN5)
             mv-mid = <1720>;
             mv-min-max = <1600>;
-            mv-deadzone = <250>;
+            mv-deadzone = <10>;
             scale-multiplier = <1>;
             scale-divisor = <70>;
             evt-type = <INPUT_EV_REL>;
