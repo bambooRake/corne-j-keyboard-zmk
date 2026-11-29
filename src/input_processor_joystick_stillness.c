@@ -20,6 +20,7 @@ static int filter_stillness(const struct device *dev, struct input_event *event,
     if (axis >= 0) {
         event->value = corne_stillness_filter(dev->data, (unsigned int)axis,
                                               event->value, k_uptime_get());
+        event->value = corne_cursor_deadzone((unsigned int)axis, event->value);
     }
     return ZMK_INPUT_PROC_CONTINUE;
 }
