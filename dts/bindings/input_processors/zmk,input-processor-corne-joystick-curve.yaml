@@ -1,3 +1,0 @@
-﻿description: Nonlinear joystick movement with per-axis fractional carry
-compatible: "zmk,input-processor-corne-joystick-curve"
-include: ip_zero_param.yaml

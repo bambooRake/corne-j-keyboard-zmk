@@ -14,12 +14,6 @@
 };
 
 / {
-    joystick_curve: joystick_curve {
-        compatible = "zmk,input-processor-corne-joystick-curve";
-        #input-processor-cells = <0>;
-        track-remainders;
-    };
-
     chosen {
         zephyr,display = &oled;
     };
@@ -28,8 +22,7 @@
         compatible = "zmk,input-listener";
         device = <&joystick_split>;
         /* Restore the original overall scale after the right side's finer ADC quantization. */
-        input-processors = <&zip_xy_scaler 1 7>, <&joystick_curve>,
-                           <&mouse_runtime_input_processor>;
+        input-processors = <&zip_xy_scaler 1 7>, <&mouse_runtime_input_processor>;
         scroll_mode {
             layers = <4>;
             input-processors = <&zip_xy_scaler 1 7>, <&zip_xy_to_scroll_mapper>,
