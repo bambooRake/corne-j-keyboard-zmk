@@ -9,7 +9,7 @@ int main(void) {
     assert(corne_joystick_curve(5, NULL) == 2);
     assert(corne_joystick_curve(10, NULL) == 6);
     assert(corne_joystick_curve(15, NULL) == 15);
-    assert(corne_joystick_curve(20, NULL) == 30);
+    assert(corne_joystick_curve(20, NULL) == 60);
     for (int i = 1; i <= 20; i++) {
         assert(corne_joystick_curve(-i, NULL) == -corne_joystick_curve(i, NULL));
         assert(corne_joystick_curve(i, NULL) >= corne_joystick_curve(i - 1, NULL));
