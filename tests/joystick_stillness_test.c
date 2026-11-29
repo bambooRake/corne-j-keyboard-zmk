@@ -8,6 +8,9 @@ int main(void) {
         assert(corne_stillness_filter(&s, 0, (t % 20) ? 16 : 15, t) != 0);
     }
     assert(corne_stillness_filter(&s, 0, 16, 1000) == 0);
+    /* Moving the other axis must not restart a previously muted drift. */
+    assert(corne_stillness_filter(&s, 1, 40, 1005) == 40);
+    assert(corne_stillness_filter(&s, 0, 16, 1006) == 0);
     /* A meaningful change immediately resumes movement. */
     assert(corne_stillness_filter(&s, 0, 20, 1010) == 20);
     /* Large held deflections continue indefinitely. */

@@ -12,6 +12,7 @@ struct corne_joystick_axis {
     int32_t reference;
     int64_t last_event_ms;
     bool seen;
+    bool suppressed;
 };
 struct corne_joystick_stillness {
     struct corne_joystick_axis axis[2];
@@ -29,11 +30,13 @@ static inline int32_t corne_stillness_filter(struct corne_joystick_stillness *st
         magnitude > CORNE_STILLNESS_LIMIT || difference > CORNE_STILLNESS_TOLERANCE) {
         a->reference = value;
         a->seen = true;
+        a->suppressed = false;
         state->last_change_ms = now_ms;
     }
     a->last_event_ms = now_ms;
     if (magnitude <= CORNE_STILLNESS_LIMIT &&
-        now_ms - state->last_change_ms >= CORNE_STILLNESS_DELAY_MS) {
+        (a->suppressed || now_ms - state->last_change_ms >= CORNE_STILLNESS_DELAY_MS)) {
+        a->suppressed = true;
         return 0;
     }
     return value;
