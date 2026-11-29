@@ -27,10 +27,12 @@
     joystick_listener: joystick_listener {
         compatible = "zmk,input-listener";
         device = <&joystick_split>;
-        input-processors = <&joystick_curve>, <&mouse_runtime_input_processor>;
+        /* Restore the original overall scale after the right side's finer ADC quantization. */
+        input-processors = <&zip_xy_scaler 1 7>, <&joystick_curve>,
+                           <&mouse_runtime_input_processor>;
         scroll_mode {
             layers = <4>;
-            input-processors = <&zip_xy_to_scroll_mapper>,
+            input-processors = <&zip_xy_scaler 1 7>, <&zip_xy_to_scroll_mapper>,
                                <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
                                <&zip_scroll_scaler 1 8>;
         };
